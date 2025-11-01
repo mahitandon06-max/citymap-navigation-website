@@ -1,0 +1,65 @@
+/* 🌆 City Map Navigation - Style */
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #2193b0, #6dd5ed);
+  color: #fff;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: #0f3057;
+  padding: 20px;
+}
+
+h1 {
+  margin: 0;
+  color: #f9d342;
+}
+
+.controls {
+  margin: 30px auto;
+  background-color: #173d6e;
+  padding: 20px;
+  border-radius: 15px;
+  width: 60%;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+select, button {
+  margin: 10px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+}
+
+button {
+  background-color: #f9d342;
+  color: #0f3057;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #fff;
+  color: #0f3057;
+}
+
+.output-box {
+  margin: 20px auto;
+  background: #144e75;
+  padding: 25px;
+  border-radius: 10px;
+  width: 70%;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+footer {
+  margin-top: 30px;
+  background-color: #0f3057;
+  padding: 10px;
+  color: #aaa;
+}

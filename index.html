@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City Map Navigation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <h1>🌆 City Map Navigation System</h1>
+
+  <p>Select your cities:</p>
+
+  <label>Source City:</label>
+  <select id="source">
+    <option>Delhi</option>
+    <option>Mumbai</option>
+    <option>Chennai</option>
+    <option>Kolkata</option>
+    <option>Pune</option>
+  </select>
+
+  <label>Destination City:</label>
+  <select id="destination">
+    <option>Delhi</option>
+    <option>Mumbai</option>
+    <option>Chennai</option>
+    <option>Kolkata</option>
+    <option>Pune</option>
+  </select>
+
+  <button onclick="findPath()">Find Shortest Path</button>
+
+  <h3 id="output"></h3>
+
+  <script>
+  const cities = ["Delhi", "Mumbai", "Chennai", "Kolkata", "Pune"];
+
+  // Distance between cities (in km)
+  const graph = [
+    [0, 1400, 2200, 1500, 1200], // Delhi
+    [1400, 0, 1300, 2000, 400],  // Mumbai
+    [2200, 1300, 0, 1650, 1000], // Chennai
+    [1500, 2000, 1650, 0, 800],  // Kolkata
+    [1200, 400, 1000, 800, 0]    // Pune
+  ];
+
+  function dijkstra(graph, src, dest) {
+    const n = graph.length;
+    const dist = Array(n).fill(Infinity);
+    const visited = Array(n).fill(false);
+    const parent = Array(n).fill(-1);
+    dist[src] = 0;
+
+    for (let i = 0; i < n - 1; i++) {
+      let u = -1;
+      let minDist = Infinity;
+      for (let v = 0; v < n; v++) {
+        if (!visited[v] && dist[v] < minDist) {
+          minDist = dist[v];
+          u = v;
+        }
+      }
+
+      if (u === -1) break;
+      visited[u] = true;
+
+      for (let v = 0; v < n; v++) {
+        if (!visited[v] && graph[u][v] !== 0 &&
+            dist[u] + graph[u][v] < dist[v]) {
+          dist[v] = dist[u] + graph[u][v];
+          parent[v] = u;
+        }
+      }
+    }
+
+    let path = [];
+    let crawl = dest;
+    while (crawl !== -1) {
+      path.unshift(cities[crawl]);
+      crawl = parent[crawl];
+    }
+
+    return { distance: dist[dest], path };
+  }
+
+  function findPath() {
+    const src = document.getElementById("source").selectedIndex;
+    const dest = document.getElementById("destination").selectedIndex;
+
+    if (src === dest) {
+      document.getElementById("output").innerHTML = "Source and destination are the same!";
+      return;
+    }
+
+    const result = dijkstra(graph, src, dest);
+    const time = (result.distance / 60).toFixed(1); // assuming 60 km/h speed
+
+    document.getElementById("output").innerHTML = `
+      <p><strong>From:</strong> ${cities[src]}</p>
+      <p><strong>To:</strong> ${cities[dest]}</p>
+      <p><strong>Shortest Distance:</strong> ${result.distance} km</p>
+      <p><strong>Estimated Time:</strong> ${time} hours</p>
+      <p><strong>Path:</strong> ${result.path.join(" → ")}</p>
+    `;
+  }
+</script>
+
+</body>
+</html>
